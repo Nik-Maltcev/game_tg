@@ -1,0 +1,8 @@
+[phases.build]
+cmds = ["cd backend && npm install"]
+
+[phases.setup]
+nixPkgs = ["nodejs_20"]
+
+[start]
+cmd = "cd backend && npm start"

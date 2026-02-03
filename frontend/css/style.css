@@ -1,0 +1,683 @@
+/* ==================== БАЗОВЫЕ СТИЛИ ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --tg-bg-color: var(--tg-theme-bg-color, #1a1a2e);
+    --tg-text-color: var(--tg-theme-text-color, #ffffff);
+    --tg-hint-color: var(--tg-theme-hint-color, #8e8e93);
+    --tg-link-color: var(--tg-theme-link-color, #34c759);
+    --tg-button-color: var(--tg-theme-button-color, #007aff);
+    --tg-button-text-color: var(--tg-theme-button-text-color, #ffffff);
+    --tg-secondary-bg-color: var(--tg-theme-secondary-bg-color, #16213e);
+    
+    --accent-color: #34c759;
+    --danger-color: #ff3b30;
+    --warning-color: #ff9500;
+    --info-color: #007aff;
+    
+    --card-width: 60px;
+    --card-height: 84px;
+    --card-radius: 8px;
+}
+
+html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--tg-bg-color);
+    color: var(--tg-text-color);
+    overflow: hidden;
+    touch-action: manipulation;
+}
+
+.app {
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+/* ==================== ЭКРАНЫ ==================== */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* ==================== ЗАГРУЗКА ==================== */
+#loading-screen {
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.loading-content {
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.logo {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: bounce 1s ease infinite;
+}
+
+.logo-large {
+    font-size: 100px;
+    margin-bottom: 10px;
+    animation: pulse 2s ease infinite;
+}
+
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top-color: var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+.loading-content h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.loading-content p {
+    color: var(--tg-hint-color);
+}
+
+/* ==================== МЕНЮ ==================== */
+#main-menu {
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(180deg, #1a1a2e 0%, #0f3460 100%);
+}
+
+.menu-content {
+    text-align: center;
+    width: 100%;
+    max-width: 350px;
+    animation: slideUp 0.5s ease;
+}
+
+.menu-content h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    background: linear-gradient(135deg, #fff 0%, #a0a0a0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: var(--tg-hint-color);
+    margin-bottom: 40px;
+    font-size: 16px;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+/* ==================== КНОПКИ ==================== */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: #000;
+}
+
+.btn-primary:hover {
+    background: #30d158;
+}
+
+.btn-primary:disabled {
+    background: #2c2c3a;
+    color: var(--tg-hint-color);
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: var(--tg-secondary-bg-color);
+    color: var(--tg-text-color);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.btn-telegram {
+    background: #0088cc;
+    color: white;
+}
+
+.btn-telegram:hover {
+    background: #0099e6;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--tg-text-color);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-small {
+    padding: 10px 16px;
+    font-size: 14px;
+}
+
+.btn .icon {
+    font-size: 20px;
+}
+
+.btn-back {
+    background: none;
+    border: none;
+    color: var(--tg-text-color);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==================== ЗАГОЛОВКИ ЭКРАНОВ ==================== */
+.screen-header {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.2);
+}
+
+.screen-header h2 {
+    flex: 1;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    margin-right: 44px;
+}
+
+.screen-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* ==================== ФОРМЫ ==================== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: var(--tg-hint-color);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    background: var(--tg-secondary-bg-color);
+    color: var(--tg-text-color);
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* ==================== ВЫБОР РЕЖИМА ==================== */
+.mode-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mode-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background: var(--tg-secondary-bg-color);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mode-btn.active {
+    border-color: var(--accent-color);
+    background: rgba(52, 199, 89, 0.1);
+}
+
+.mode-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.mode-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--tg-text-color);
+    margin-bottom: 4px;
+}
+
+.mode-desc {
+    font-size: 13px;
+    color: var(--tg-hint-color);
+}
+
+/* ==================== ИНФОРМАЦИЯ О КОМНАТЕ ==================== */
+.room-info {
+    background: var(--tg-secondary-bg-color);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.room-code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.room-code .label {
+    color: var(--tg-hint-color);
+    font-size: 14px;
+}
+
+.room-code .code {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, var(--accent-color), #30d158);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.btn-copy {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* ==================== СПИСОК ИГРОКОВ ==================== */
+.players-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.player-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: var(--tg-secondary-bg-color);
+    border-radius: 12px;
+}
+
+.player-item.current-player {
+    border: 1px solid var(--accent-color);
+}
+
+.player-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.player-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.player-info {
+    flex: 1;
+}
+
+.player-name {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.player-status {
+    font-size: 13px;
+    color: var(--tg-hint-color);
+}
+
+.player-ready {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--tg-secondary-bg-color);
+    border: 2px solid var(--tg-hint-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.player-ready.ready {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.lobby-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#btn-ready .ready-text {
+    display: none;
+}
+
+#btn-ready .not-ready-text {
+    display: inline;
+}
+
+#btn-ready.ready .ready-text {
+    display: inline;
+}
+
+#btn-ready.ready .not-ready-text {
+    display: none;
+}
+
+/* ==================== ПРАВИЛА ==================== */
+.rules-content {
+    padding-bottom: 40px;
+}
+
+.rule-section {
+    background: var(--tg-secondary-bg-color);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.rule-section h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--accent-color);
+}
+
+.rule-section p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--tg-text-color);
+}
+
+/* ==================== ИНФОРМАЦИЯ О ПОЛЬЗОВАТЕЛЕ ==================== */
+.user-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: var(--tg-secondary-bg-color);
+    border-radius: 50px;
+}
+
+.user-info img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* ==================== УВЕДОМЛЕНИЯ ==================== */
+#notifications {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.notification {
+    background: var(--tg-secondary-bg-color);
+    color: var(--tg-text-color);
+    padding: 12px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    font-size: 14px;
+    animation: slideDown 0.3s ease;
+    border-left: 4px solid var(--accent-color);
+    pointer-events: auto;
+}
+
+.notification.error {
+    border-left-color: var(--danger-color);
+}
+
+.notification.success {
+    border-left-color: var(--accent-color);
+}
+
+.notification.info {
+    border-left-color: var(--info-color);
+}
+
+/* ==================== МОДАЛЬНЫЕ ОКНА ==================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: var(--tg-secondary-bg-color);
+    border-radius: 20px;
+    padding: 30px;
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+    animation: scaleIn 0.3s ease;
+}
+
+.modal-content h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    color: var(--tg-hint-color);
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-actions .btn {
+    flex: 1;
+}
+
+/* ==================== КОНЕЦ ИГРЫ ==================== */
+.game-over-content {
+    padding: 40px 30px;
+}
+
+.game-over-icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.game-over-content h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.game-over-content p {
+    color: var(--tg-hint-color);
+    margin-bottom: 20px;
+}
+
+.game-results {
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.result-item:last-child {
+    border-bottom: none;
+}
+
+.result-rank {
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+/* ==================== АНИМАЦИИ ==================== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translate(-50%, -20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==================== АДАПТИВНОСТЬ ==================== */
+@media (min-width: 400px) {
+    :root {
+        --card-width: 70px;
+        --card-height: 98px;
+    }
+}
+
+@media (min-width: 500px) {
+    :root {
+        --card-width: 80px;
+        --card-height: 112px;
+    }
+}

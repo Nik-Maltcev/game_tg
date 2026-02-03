@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🃏 Дурак Онлайн</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Экран загрузки -->
+        <div id="loading-screen" class="screen active">
+            <div class="loading-content">
+                <div class="logo">🃏</div>
+                <h1>Дурак Онлайн</h1>
+                <div class="loader"></div>
+                <p>Загрузка...</p>
+            </div>
+        </div>
+
+        <!-- Главное меню -->
+        <div id="main-menu" class="screen">
+            <div class="menu-content">
+                <div class="logo-large">🃏</div>
+                <h1>Дурак Онлайн</h1>
+                <p class="subtitle">Карточная игра для друзей</p>
+                
+                <div class="menu-buttons">
+                    <button id="btn-create-room" class="btn btn-primary">
+                        <span class="icon">➕</span>
+                        <span>Создать игру</span>
+                    </button>
+                    <button id="btn-join-room" class="btn btn-secondary">
+                        <span class="icon">🎮</span>
+                        <span>Присоединиться</span>
+                    </button>
+                    <button id="btn-invite-friend" class="btn btn-telegram">
+                        <span class="icon">✉️</span>
+                        <span>Пригласить друга</span>
+                    </button>
+                    <button id="btn-rules" class="btn btn-outline">
+                        <span class="icon">📖</span>
+                        <span>Правила</span>
+                    </button>
+                </div>
+
+                <div class="user-info" id="user-info">
+                    <img id="user-photo" src="" alt="">
+                    <span id="user-name"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Создание комнаты -->
+        <div id="create-room-screen" class="screen">
+            <div class="screen-header">
+                <button class="btn-back">←</button>
+                <h2>Создать игру</h2>
+            </div>
+            <div class="screen-content">
+                <div class="form-group">
+                    <label>Режим игры</label>
+                    <div class="mode-selector">
+                        <button class="mode-btn active" data-mode="classic">
+                            <span class="mode-icon">🎯</span>
+                            <span class="mode-name">Классический</span>
+                            <span class="mode-desc">Традиционные правила</span>
+                        </button>
+                        <button class="mode-btn" data-mode="throw-in">
+                            <span class="mode-icon">🔥</span>
+                            <span class="mode-name">Подкидной</span>
+                            <span class="mode-desc">Все подкидывают карты</span>
+                        </button>
+                    </div>
+                </div>
+                <button id="btn-create-confirm" class="btn btn-primary btn-full">Создать комнату</button>
+            </div>
+        </div>
+
+        <!-- Присоединение к комнате -->
+        <div id="join-room-screen" class="screen">
+            <div class="screen-header">
+                <button class="btn-back">←</button>
+                <h2>Присоединиться</h2>
+            </div>
+            <div class="screen-content">
+                <div class="form-group">
+                    <label>Код комнаты</label>
+                    <input type="text" id="room-code-input" placeholder="Введите код комнаты" maxlength="10">
+                </div>
+                <button id="btn-join-confirm" class="btn btn-primary btn-full">Присоединиться</button>
+            </div>
+        </div>
+
+        <!-- Лобби комнаты -->
+        <div id="lobby-screen" class="screen">
+            <div class="screen-header">
+                <button class="btn-back" id="btn-leave-lobby">←</button>
+                <h2>Комната</h2>
+            </div>
+            <div class="screen-content">
+                <div class="room-info">
+                    <div class="room-code">
+                        <span class="label">Код комнаты:</span>
+                        <span class="code" id="lobby-room-code"></span>
+                        <button class="btn-copy" id="btn-copy-code">📋</button>
+                    </div>
+                    <button class="btn btn-telegram btn-small" id="btn-share-room">
+                        <span>📤 Поделиться</span>
+                    </button>
+                </div>
+
+                <div class="players-list" id="players-list">
+                    <!-- Игроки будут добавлены динамически -->
+                </div>
+
+                <div class="lobby-actions">
+                    <button id="btn-ready" class="btn btn-secondary btn-full">
+                        <span class="ready-text">✓ Готов</span>
+                        <span class="not-ready-text">Не готов</span>
+                    </button>
+                    <button id="btn-start-game" class="btn btn-primary btn-full" disabled>
+                        Начать игру
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правила -->
+        <div id="rules-screen" class="screen">
+            <div class="screen-header">
+                <button class="btn-back">←</button>
+                <h2>Правила игры</h2>
+            </div>
+            <div class="screen-content rules-content">
+                <div class="rule-section">
+                    <h3>🎯 Цель игры</h3>
+                    <p>Избавиться от всех карт первым. Последний игрок с картами — в дураках.</p>
+                </div>
+                <div class="rule-section">
+                    <h3>🎴 Колода</h3>
+                    <p>36 карт (от 6 до туза). Последняя карта колоды — козырь.</p>
+                </div>
+                <div class="rule-section">
+                    <h3>⚔️ Ход игры</h3>
+                    <p><strong>Атака:</strong> нападающий кладёт карту на стол.<br>
+                    <strong>Защита:</strong> защищающийся должен побить карту старшей картой той же масти или любым козырем.<br>
+                    <strong>Подкидывание:</strong> другие игроки могут подкинуть карты того же номинала, что есть на столе.</p>
+                </div>
+                <div class="rule-section">
+                    <h3>✋ Взятие карт</h3>
+                    <p>Если не можете или не хотите отбиваться — берите все карты со стола.</p>
+                </div>
+                <div class="rule-section">
+                    <h3>🏆 Победа</h3>
+                    <p>Первый избавившийся от карт побеждает. Последний с картами — дурак.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Уведомления -->
+        <div id="notifications"></div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+/* ==================== ИГРОВОЕ ПОЛЕ ==================== */
+.game-app {
+    background: linear-gradient(180deg, #0d1b2a 0%, #1b263b 50%, #0d1b2a 100%);
+}
+
+/* ==================== ВЕРХНЯЯ ПАНЕЛЬ ==================== */
+.game-header {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+}
+
+.btn-exit {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    color: var(--tg-text-color);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-exit:active {
+    background: rgba(255,255,255,0.2);
+}
+
+.game-info {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.trump-info {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.trump-suit {
+    font-size: 20px;
+}
+
+.deck-info {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.deck-count {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.deck-icon {
+    font-size: 20px;
+}
+
+/* ==================== ПРОТИВНИКИ ==================== */
+.opponents-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    min-height: 100px;
+}
+
+.opponent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.opponent-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    position: relative;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.opponent-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.opponent.attacker .opponent-avatar {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 15px rgba(255, 59, 48, 0.5);
+}
+
+.opponent.defender .opponent-avatar {
+    border-color: var(--info-color);
+    box-shadow: 0 0 15px rgba(0, 122, 255, 0.5);
+}
+
+.opponent-turn-indicator {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 20px;
+    height: 20px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    animation: pulse 1s ease infinite;
+}
+
+.opponent-cards {
+    display: flex;
+    gap: -10px;
+}
+
+.opponent-card {
+    width: 24px;
+    height: 34px;
+    background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.3);
+    margin-left: -12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.opponent-card:first-child {
+    margin-left: 0;
+}
+
+.opponent-name {
+    font-size: 12px;
+    font-weight: 500;
+    max-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.opponent-card-count {
+    font-size: 11px;
+    color: var(--tg-hint-color);
+}
+
+/* ==================== ИГРОВОЙ СТОЛ ==================== */
+.table-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 20px;
+}
+
+.deck-pile {
+    position: absolute;
+    left: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.deck-card {
+    width: var(--card-width);
+    height: var(--card-height);
+    background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+    border-radius: var(--card-radius);
+    border: 2px solid rgba(255,255,255,0.3);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.deck-card::after {
+    content: '🃏';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    opacity: 0.5;
+}
+
+.trump-card {
+    width: var(--card-width);
+    height: var(--card-height);
+    background: white;
+    border-radius: var(--card-radius);
+    position: absolute;
+    left: 10px;
+    transform: rotate(90deg);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.trump-card .suit {
+    font-size: 32px;
+}
+
+.trump-card.red {
+    color: #e94560;
+}
+
+.trump-card.black {
+    color: #1a1a2e;
+}
+
+.table-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 280px;
+}
+
+.table-pair {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+}
+
+/* ==================== КАРТЫ ==================== */
+.card {
+    width: var(--card-width);
+    height: var(--card-height);
+    background: white;
+    border-radius: var(--card-radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    position: relative;
+}
+
+.card.red {
+    color: #e94560;
+}
+
+.card.black {
+    color: #1a1a2e;
+}
+
+.card-back {
+    background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.card-back::after {
+    content: '🃏';
+    font-size: 28px;
+    opacity: 0.5;
+}
+
+.card-corner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.card-corner.bottom {
+    transform: rotate(180deg);
+}
+
+.card-center {
+    font-size: 32px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card.selected {
+    transform: translateY(-20px);
+    box-shadow: 0 8px 25px rgba(52, 199, 89, 0.4);
+    border: 2px solid var(--accent-color);
+}
+
+.card.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.card.disabled:hover {
+    transform: none;
+}
+
+.card.defense-card {
+    transform: translateY(-15px) translateX(10px);
+}
+
+/* ==================== ИНДИКАТОР ХОДА ==================== */
+.turn-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.8);
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent-color);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.turn-indicator.show {
+    opacity: 1;
+    animation: pulse 1s ease infinite;
+}
+
+/* ==================== ДЕЙСТВИЯ ИГРОКА ==================== */
+.player-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px;
+}
+
+.btn-action {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 120px;
+}
+
+.btn-take {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-take:hover {
+    background: #ff453a;
+}
+
+.btn-done {
+    background: var(--accent-color);
+    color: #000;
+}
+
+.btn-done:hover {
+    background: #30d158;
+}
+
+.btn-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==================== РУКА ИГРОКА ==================== */
+.player-hand {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 15px;
+    min-height: calc(var(--card-height) + 30px);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.player-hand::-webkit-scrollbar {
+    display: none;
+}
+
+.player-hand .card {
+    margin-left: -25px;
+    flex-shrink: 0;
+}
+
+.player-hand .card:first-child {
+    margin-left: 0;
+}
+
+/* ==================== СБРОС ==================== */
+.discard-pile {
+    position: absolute;
+    right: 20px;
+    width: var(--card-width);
+    height: var(--card-height);
+    background: rgba(0,0,0,0.3);
+    border-radius: var(--card-radius);
+    border: 2px dashed rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.discard-count {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--tg-hint-color);
+}
+
+/* ==================== АНИМАЦИИ КАРТ ==================== */
+@keyframes cardDeal {
+    from {
+        opacity: 0;
+        transform: translateY(-100px) rotate(180deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+@keyframes cardPlay {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.card.dealing {
+    animation: cardDeal 0.3s ease;
+}
+
+.card.playing {
+    animation: cardPlay 0.2s ease;
+}
+
+/* ==================== АДАПТИВНОСТЬ ДЛЯ ИГРЫ ==================== */
+@media (max-height: 700px) {
+    :root {
+        --card-width: 55px;
+        --card-height: 77px;
+    }
+    
+    .opponents-area {
+        min-height: 80px;
+        padding: 10px;
+    }
+    
+    .opponent-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+}
+
+@media (min-height: 800px) {
+    .table-area {
+        padding: 40px;
+    }
+    
+    .player-hand {
+        padding: 25px;
+    }
+}

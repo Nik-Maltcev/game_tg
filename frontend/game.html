@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🃏 Игра - Дурак</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="app game-app">
+        <!-- Игровое поле -->
+        <div id="game-screen" class="screen active">
+            <!-- Верхняя панель -->
+            <div class="game-header">
+                <button id="btn-exit-game" class="btn-exit">✕</button>
+                <div class="game-info">
+                    <div class="trump-info">
+                        <span class="trump-label">Козырь:</span>
+                        <span class="trump-suit" id="trump-suit"></span>
+                    </div>
+                    <div class="deck-info">
+                        <span class="deck-count" id="deck-count">0</span>
+                        <span class="deck-icon">🎴</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Игроки сверху -->
+            <div class="opponents-area" id="opponents-area">
+                <!-- Противники будут добавлены динамически -->
+            </div>
+
+            <!-- Игровой стол -->
+            <div class="table-area">
+                <div class="deck-pile" id="deck-pile">
+                    <div class="deck-card back"></div>
+                    <div class="trump-card" id="trump-card"></div>
+                </div>
+                
+                <div class="table-cards" id="table-cards">
+                    <!-- Карты на столе будут добавлены динамически -->
+                </div>
+
+                <div class="discard-pile" id="discard-pile">
+                    <span class="discard-count">0</span>
+                </div>
+            </div>
+
+            <!-- Индикатор текущего хода -->
+            <div class="turn-indicator" id="turn-indicator">
+                <span class="turn-text">Ваш ход!</span>
+            </div>
+
+            <!-- Действия игрока -->
+            <div class="player-actions" id="player-actions">
+                <button id="btn-take" class="btn-action btn-take" style="display: none;">
+                    <span>✋ Беру</span>
+                </button>
+                <button id="btn-done" class="btn-action btn-done" style="display: none;">
+                    <span>✓ Бито</span>
+                </button>
+            </div>
+
+            <!-- Карты игрока -->
+            <div class="player-hand" id="player-hand">
+                <!-- Карты будут добавлены динамически -->
+            </div>
+        </div>
+
+        <!-- Модальное окно выхода -->
+        <div id="exit-modal" class="modal">
+            <div class="modal-content">
+                <h3>Выйти из игры?</h3>
+                <p>Вы уверены, что хотите покинуть игру?</p>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="btn-cancel-exit">Отмена</button>
+                    <button class="btn btn-danger" id="btn-confirm-exit">Выйти</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно конца игры -->
+        <div id="game-over-modal" class="modal">
+            <div class="modal-content game-over-content">
+                <div class="game-over-icon" id="game-over-icon">🏆</div>
+                <h2 id="game-over-title">Игра окончена!</h2>
+                <p id="game-over-message"></p>
+                <div class="game-results" id="game-results"></div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="btn-play-again">Играть снова</button>
+                    <button class="btn btn-secondary" id="btn-back-menu">В меню</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Уведомления -->
+        <div id="notifications"></div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
